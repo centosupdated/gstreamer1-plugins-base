@@ -6,7 +6,7 @@
 
 Name:           gstreamer1-plugins-base
 Version:        1.16.1
-Release:        1%{?gitcommit:.git%{shortcommit}}%{?dist}
+Release:        2%{?gitcommit:.git%{shortcommit}}%{?dist}
 Summary:        GStreamer streaming media framework base plugins
 
 License:        LGPLv2+
@@ -298,9 +298,9 @@ chrpath --delete $RPM_BUILD_ROOT%{_bindir}/gst-play-1.0
 %{_bindir}/gst-discoverer-%{majorminor}
 %{_bindir}/gst-play-%{majorminor}
 %{_bindir}/gst-device-monitor-%{majorminor}
-%{_mandir}/man1/gst-discoverer-*.gz
-%{_mandir}/man1/gst-play-*.gz
-%{_mandir}/man1/gst-device-monitor-*.gz
+%{_mandir}/man1/gst-discoverer-*
+%{_mandir}/man1/gst-play-*
+%{_mandir}/man1/gst-device-monitor-*
 
 
 %files devel
@@ -483,6 +483,10 @@ chrpath --delete $RPM_BUILD_ROOT%{_bindir}/gst-play-1.0
 
 
 %changelog
+* Wed Dec 9 2020 Wim Taymans <wtaymans@redhat.com> - 1.16.1-2
+- Fix man file names for Flatpak builds
+- Resolves: rhbz#1895935
+
 * Thu Nov 15 2019 Wim Taymans <wtaymans@redhat.com> - 1.16.1-1
 - Update to 1.16.1
 - Resolves: rhbz#1756299 
