@@ -6,7 +6,7 @@
 
 Name:           gstreamer1-plugins-base
 Version:        1.18.4
-Release:        4%{?gitcommit:.git%{shortcommit}}%{?dist}
+Release:        5%{?gitcommit:.git%{shortcommit}}%{?dist}
 Summary:        GStreamer streaming media framework base plugins
 
 License:        LGPLv2+
@@ -19,6 +19,8 @@ Source0:        gst-plugins-base-%{version}.tar.xz
 Source0:        http://gstreamer.freedesktop.org/src/gst-plugins-base/gst-plugins-base-%{version}.tar.xz
 %endif
 Patch0:         0001-missing-plugins-Remove-the-mpegaudioversion-field.patch
+
+Patch1:	        xdg-compile.patch
 
 BuildRequires:  meson >= 0.48.0
 BuildRequires:  gcc
@@ -114,6 +116,7 @@ for the GStreamer Base Plugins library.
 %prep
 %setup -q -n gst-plugins-base-%{version}
 %patch0 -p1
+%patch1 -p1
 
 %build
 %meson \
@@ -289,9 +292,9 @@ chrpath --delete $RPM_BUILD_ROOT%{_bindir}/gst-play-1.0
 %{_bindir}/gst-discoverer-%{majorminor}
 %{_bindir}/gst-play-%{majorminor}
 %{_bindir}/gst-device-monitor-%{majorminor}
-%{_mandir}/man1/gst-discoverer-*.gz
-%{_mandir}/man1/gst-play-*.gz
-%{_mandir}/man1/gst-device-monitor-*.gz
+%{_mandir}/man1/gst-discoverer-*
+%{_mandir}/man1/gst-play-*
+%{_mandir}/man1/gst-device-monitor-*
 
 
 %files devel
@@ -478,6 +481,11 @@ chrpath --delete $RPM_BUILD_ROOT%{_bindir}/gst-play-1.0
 %endif
 
 %changelog
+* Fri Jan 14 2022 Wim Taymans <wtaymans@redhat.com> - 1.18.4-5
+- Handle both compressed and uncompressed man pages
+- Fix build with small patch
+- Resolves: rhbz#2005247
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.18.4-4
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
